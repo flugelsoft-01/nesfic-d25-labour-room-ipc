@@ -1,0 +1,36 @@
+<svg viewBox="0 0 760 205" width="100%" xmlns="http://www.w3.org/2000/svg" style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;">
+  <rect x="8" y="8" width="744" height="188" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="380" y="28" text-anchor="middle" font-size="11" font-weight="bold" fill="#0f172a">24-Week Pilot Execution &amp; Validation Roadmap (2 Medical Colleges + 2 District Hospitals)</text>
+
+  <!-- Week headers -->
+  <text x="235" y="48" font-size="8.5" font-weight="bold" fill="#64748b">W1-4</text>
+  <text x="335" y="48" font-size="8.5" font-weight="bold" fill="#64748b">W5-10</text>
+  <text x="455" y="48" font-size="8.5" font-weight="bold" fill="#64748b">W11-14</text>
+  <text x="565" y="48" font-size="8.5" font-weight="bold" fill="#64748b">W15-20</text>
+  <text x="675" y="48" font-size="8.5" font-weight="bold" fill="#64748b">W21-24</text>
+
+  <!-- Phase 1 -->
+  <text x="20" y="72" font-size="9" font-weight="bold" fill="#334155">P1: Clinical Alignment &amp; DPIA</text>
+  <rect x="220" y="58" width="85" height="20" rx="4" fill="#0d9488"/>
+  <text x="262" y="71" text-anchor="middle" font-size="8" font-weight="bold" fill="#ffffff">M1: Site Sign-Off</text>
+
+  <!-- Phase 2 -->
+  <text x="20" y="100" font-size="9" font-weight="bold" fill="#334155">P2: Edge CV, IoT &amp; Cloud Build</text>
+  <rect x="305" y="86" width="125" height="20" rx="4" fill="#0284c7"/>
+  <text x="367" y="99" text-anchor="middle" font-size="8" font-weight="bold" fill="#ffffff">M2: Bench Validation</text>
+
+  <!-- Phase 3 -->
+  <text x="20" y="128" font-size="9" font-weight="bold" fill="#334155">P3: Shadow Mode (2 Sites)</text>
+  <rect x="430" y="114" width="95" height="20" rx="4" fill="#d97706"/>
+  <text x="477" y="127" text-anchor="middle" font-size="8" font-weight="bold" fill="#ffffff">M3: &ge;90% Acc.</text>
+
+  <!-- Phase 4 -->
+  <text x="20" y="156" font-size="9" font-weight="bold" fill="#334155">P4: Live Pilot (All 4 Sites)</text>
+  <rect x="525" y="142" width="125" height="20" rx="4" fill="#4f46e5"/>
+  <text x="587" y="155" text-anchor="middle" font-size="8" font-weight="bold" fill="#ffffff">M4: Validation Ready</text>
+
+  <!-- Phase 5 -->
+  <text x="20" y="184" font-size="9" font-weight="bold" fill="#334155">P5: Evaluation &amp; State Scale</text>
+  <rect x="650" y="170" width="88" height="20" rx="4" fill="#15803d"/>
+  <text x="694" y="183" text-anchor="middle" font-size="8" font-weight="bold" fill="#ffffff">M5: Final Report</text>
+</svg>

@@ -1,0 +1,40 @@
+<svg viewBox="0 0 760 190" width="100%" xmlns="http://www.w3.org/2000/svg" style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;">
+  <rect x="8" y="10" width="168" height="95" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.5"/>
+  <text x="92" y="30" text-anchor="middle" font-size="10" font-weight="bold" fill="#0f766e">Tier 1 &middot; 0&ndash;10 min</text>
+  <text x="92" y="48" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#0f172a">Bay Staff Nurse</text>
+  <text x="92" y="65" text-anchor="middle" font-size="8.5" fill="#475569">Gentle bay chime /</text>
+  <text x="92" y="78" text-anchor="middle" font-size="8.5" fill="#475569">mobile nudge</text>
+
+  <line x1="176" y1="57" x2="198" y2="57" stroke="#64748b" stroke-width="2"/>
+
+  <rect x="198" y="10" width="168" height="95" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
+  <text x="282" y="30" text-anchor="middle" font-size="10" font-weight="bold" fill="#b45309">Tier 2 &middot; 10&ndash;25 min</text>
+  <text x="282" y="48" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#0f172a">LR / OT In-Charge</text>
+  <text x="282" y="65" text-anchor="middle" font-size="8.5" fill="#475569">Shift supervisor alert</text>
+  <text x="282" y="78" text-anchor="middle" font-size="8.5" fill="#475569">&amp; CAPA assignment</text>
+
+  <line x1="366" y1="57" x2="388" y2="57" stroke="#64748b" stroke-width="2"/>
+
+  <rect x="388" y="10" width="168" height="95" rx="8" fill="#fff1f2" stroke="#e11d48" stroke-width="1.5"/>
+  <text x="472" y="30" text-anchor="middle" font-size="10" font-weight="bold" fill="#be123c">Tier 3 &middot; 25&ndash;60 min</text>
+  <text x="472" y="48" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#0f172a">HICC Nodal Officer</text>
+  <text x="472" y="65" text-anchor="middle" font-size="8.5" fill="#475569">Facility MS &amp; HICC</text>
+  <text x="472" y="78" text-anchor="middle" font-size="8.5" fill="#475569">review + sign-off</text>
+
+  <line x1="556" y1="57" x2="578" y2="57" stroke="#64748b" stroke-width="2"/>
+
+  <rect x="578" y="10" width="172" height="95" rx="8" fill="#eef2ff" stroke="#4338ca" stroke-width="1.5"/>
+  <text x="664" y="30" text-anchor="middle" font-size="10" font-weight="bold" fill="#3730a3">Tier 4 &middot; &gt; 60 min</text>
+  <text x="664" y="48" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#0f172a">District / NHM Assam</text>
+  <text x="664" y="65" text-anchor="middle" font-size="8.5" fill="#475569">Cross-facility trend</text>
+  <text x="664" y="78" text-anchor="middle" font-size="8.5" fill="#475569">&amp; systemic bottleneck</text>
+
+  <!-- Clinical Exception Override Bar -->
+  <rect x="8" y="124" width="742" height="52" rx="8" fill="#f1f5f9" stroke="#94a3b8" stroke-dasharray="4 3"/>
+  <text x="379" y="146" text-anchor="middle" font-size="10" font-weight="bold" fill="#0f172a">
+    Human-in-the-Loop Safeguard: 1-Tap Clinical Exception Override
+  </text>
+  <text x="379" y="163" text-anchor="middle" font-size="9" fill="#334155">
+    During obstetric emergencies (e.g., PPH, eclampsia, stat LSCS), clinicians can override/snooze alerts with 1 tap; logged for post-event HICC review.
+  </text>
+</svg>

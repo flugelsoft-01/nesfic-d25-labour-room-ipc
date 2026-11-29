@@ -3,8 +3,18 @@ import html
 import os
 import re
 
+from diagrams import (
+    before_after_workflow_svg,
+    escalation_flowchart_svg,
+    hardware_kit_bom_svg,
+    labour_room_zone_map_svg,
+    pilot_gantt_svg,
+    privacy_edge_cv_svg,
+)
+
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DOCS_DIR = os.path.join(BASE_DIR, "docs")
+DIAGRAMS_DIR = os.path.join(DOCS_DIR, "diagrams")
 
 
 def md_inline_to_html(text: str) -> str:
@@ -78,6 +88,16 @@ def render_proposal_html() -> str:
         if in_ol:
             paragraphs_html.append("</ol>")
 
+        extra_visual = ""
+        if title.startswith("1."):
+            extra_visual = f'<div class="diagram-wrap">{before_after_workflow_svg()}</div>'
+        elif title.startswith("3."):
+            extra_visual = f'<div class="diagram-wrap">{labour_room_zone_map_svg()}</div>'
+        elif title.startswith("6."):
+            extra_visual = f'<div class="diagram-wrap">{pilot_gantt_svg()}</div>'
+        elif title.startswith("10."):
+            extra_visual = f'<div class="diagram-wrap">{privacy_edge_cv_svg()}</div>'
+
         sec_html_parts.append(
             f"""
             <section class="card">
@@ -88,6 +108,7 @@ def render_proposal_html() -> str:
               <div class="sec-body">
                 {"".join(paragraphs_html)}
               </div>
+              {extra_visual}
             </section>
             """
         )
@@ -111,6 +132,7 @@ def render_proposal_html() -> str:
     .sec-body ul, .sec-body ol {{ margin: 6px 0 6px 18px; padding: 0; }}
     .sec-body li {{ margin: 3px 0; }}
     code {{ background: #f1f5f9; padding: 1px 4px; border-radius: 4px; font-size: 9pt; }}
+    .diagram-wrap {{ margin-top: 10px; padding-top: 8px; border-top: 1px dashed #cbd5e1; page-break-inside: avoid; }}
   </style>
 </head>
 <body>
@@ -274,14 +296,56 @@ def render_pow_html() -> str:
     </tbody>
   </table>
 
-  <h2>4. Live Working Prototype Screenshots</h2>
+  <h2>4. Privacy-by-Design, Facility Zone Map, Escalation &amp; Pilot Roadmap</h2>
+  <div class="shot-card">
+    {before_after_workflow_svg()}
+    <p class="caption">Diagram A: Before vs. After Clinical IPC Workflow Transformation</p>
+  </div>
+  <div class="shot-card">
+    {privacy_edge_cv_svg()}
+    <p class="caption">Diagram B: Privacy-Preserving Edge CV Architecture (Zero Raw Video Retention)</p>
+  </div>
+  <div class="shot-card">
+    {labour_room_zone_map_svg()}
+    <p class="caption">Diagram C: Labour Room, Maternity OT, Newborn Corner &amp; CSSD Physical Sensor Map</p>
+  </div>
+  <div class="shot-card">
+    {escalation_flowchart_svg()}
+    <p class="caption">Diagram D: 4-Tier SLA Escalation &amp; 1-Tap Clinical Exception Override</p>
+  </div>
+  <div class="shot-card">
+    {hardware_kit_bom_svg()}
+    <p class="caption">Diagram E: Per-Hospital Edge &amp; IoT Hardware Kit (Indicative BOM)</p>
+  </div>
+  <div class="shot-card">
+    {pilot_gantt_svg()}
+    <p class="caption">Diagram F: 24-Week Pilot Execution &amp; Validation Roadmap (2 Medical Colleges + 2 DHs)</p>
+  </div>
+
+  <h2>5. Live Working Prototype Screenshots</h2>
   {"".join(shots_html)}
 </body>
 </html>
 """
 
 
+def save_standalone_diagrams():
+    os.makedirs(DIAGRAMS_DIR, exist_ok=True)
+    diagrams = {
+        "01-before-after-workflow.svg": before_after_workflow_svg(),
+        "02-privacy-edge-cv.svg": privacy_edge_cv_svg(),
+        "03-labour-room-zone-map.svg": labour_room_zone_map_svg(),
+        "04-escalation-flowchart.svg": escalation_flowchart_svg(),
+        "05-hardware-kit-bom.svg": hardware_kit_bom_svg(),
+        "06-pilot-gantt.svg": pilot_gantt_svg(),
+    }
+    for fname, svg in diagrams.items():
+        with open(os.path.join(DIAGRAMS_DIR, fname), "w", encoding="utf-8") as f:
+            f.write(svg)
+
+
 def main():
+    save_standalone_diagrams()
     prop_html_path = os.path.join(DOCS_DIR, "NESFIC-D-25-Proposal.html")
     with open(prop_html_path, "w", encoding="utf-8") as f:
         f.write(render_proposal_html())

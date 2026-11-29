@@ -1,0 +1,45 @@
+<svg viewBox="0 0 760 230" width="100%" xmlns="http://www.w3.org/2000/svg" style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;">
+  <rect x="8" y="8" width="744" height="214" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="380" y="28" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#0f172a">Labour Room &amp; Maternity OT Physical Sensor &amp; Edge Zone Map</text>
+
+  <!-- Scrub & Hand Hygiene Zone -->
+  <rect x="24" y="44" width="160" height="156" rx="8" fill="#ecfeff" stroke="#0891b2" stroke-width="1.5"/>
+  <text x="104" y="64" text-anchor="middle" font-size="10" font-weight="bold" fill="#155e75">Scrub &amp; Entry Zone</text>
+  <rect x="40" y="78" width="128" height="44" rx="6" fill="#ffffff" stroke="#06b6d4"/>
+  <text x="104" y="97" text-anchor="middle" font-size="9" font-weight="bold" fill="#0e7490">ABHR Optical Sensor</text>
+  <text x="104" y="111" text-anchor="middle" font-size="8.5" fill="#475569">WHO Moment 1 &amp; 2</text>
+  <rect x="40" y="134" width="128" height="48" rx="6" fill="#ffffff" stroke="#06b6d4"/>
+  <text x="104" y="154" text-anchor="middle" font-size="9" font-weight="bold" fill="#0e7490">PPE Check Zone</text>
+  <text x="104" y="168" text-anchor="middle" font-size="8.5" fill="#475569">Gown, Mask, Cap, Gloves</text>
+
+  <!-- Delivery Bay / Maternity OT -->
+  <rect x="200" y="44" width="220" height="156" rx="8" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.5"/>
+  <text x="310" y="64" text-anchor="middle" font-size="10" font-weight="bold" fill="#0f766e">Delivery Bay / Maternity OT</text>
+  <rect x="220" y="78" width="180" height="54" rx="6" fill="#ffffff" stroke="#14b8a6"/>
+  <text x="310" y="99" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#0f766e">Overhead Edge CV Node</text>
+  <text x="310" y="113" text-anchor="middle" font-size="8.5" fill="#475569">Privacy-Masked Pose &amp; Turnaround</text>
+  <text x="310" y="125" text-anchor="middle" font-size="8" fill="#0d9488">20-min 0.5% Chlorine SLA Timer</text>
+  <rect x="220" y="142" width="180" height="40" rx="6" fill="#ccfbf1" stroke="#0d9488"/>
+  <text x="310" y="160" text-anchor="middle" font-size="9" font-weight="bold" fill="#115e59">Nurse Mobile Tablet (LaQshya)</text>
+  <text x="310" y="173" text-anchor="middle" font-size="8" fill="#134e4a">4-Pause-Point Offline Checklist</text>
+
+  <!-- Newborn Corner -->
+  <rect x="436" y="44" width="145" height="156" rx="8" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.5"/>
+  <text x="508" y="64" text-anchor="middle" font-size="10" font-weight="bold" fill="#3730a3">Newborn Corner</text>
+  <rect x="450" y="78" width="117" height="50" rx="6" fill="#ffffff" stroke="#818cf8"/>
+  <text x="508" y="98" text-anchor="middle" font-size="9" font-weight="bold" fill="#3730a3">NBCC Sanitization</text>
+  <text x="508" y="112" text-anchor="middle" font-size="8" fill="#475569">Warmer &amp; Suction Check</text>
+  <rect x="450" y="138" width="117" height="44" rx="6" fill="#ffffff" stroke="#818cf8"/>
+  <text x="508" y="156" text-anchor="middle" font-size="9" font-weight="bold" fill="#3730a3">Cord Care Audit</text>
+  <text x="508" y="170" text-anchor="middle" font-size="8" fill="#475569">Sterile Clamp &amp; Blade</text>
+
+  <!-- CSSD & BMW Utility -->
+  <rect x="597" y="44" width="140" height="156" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
+  <text x="667" y="64" text-anchor="middle" font-size="10" font-weight="bold" fill="#92400e">CSSD &amp; BMW Utility</text>
+  <rect x="610" y="78" width="114" height="50" rx="6" fill="#ffffff" stroke="#f59e0b"/>
+  <text x="667" y="98" text-anchor="middle" font-size="9" font-weight="bold" fill="#92400e">Autoclave Probe</text>
+  <text x="667" y="112" text-anchor="middle" font-size="8" fill="#475569">121&deg;C / 134&deg;C IoT</text>
+  <rect x="610" y="138" width="114" height="44" rx="6" fill="#ffffff" stroke="#f59e0b"/>
+  <text x="667" y="156" text-anchor="middle" font-size="9" font-weight="bold" fill="#92400e">BMW Smart Bins</text>
+  <text x="667" y="170" text-anchor="middle" font-size="8" fill="#475569">Red/Yellow/Blue/White</text>
+</svg>
