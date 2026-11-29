@@ -6,21 +6,30 @@ import {
   ClipboardCheck,
   FileCheck2,
   LayoutDashboard,
+  Settings,
   ShieldCheck,
 } from 'lucide-react';
 import {
+  INITIAL_ADMIN_AUDIT,
   INITIAL_ALERTS,
   INITIAL_BAYS,
   INITIAL_CHECKLIST,
+  INITIAL_DEVICES,
   INITIAL_EVIDENCE,
+  INITIAL_ROSTER,
+  INITIAL_SLA_CONFIG,
   PILOT_FACILITIES,
 } from './data/pilotData';
 import type {
+  AdminAuditEntry,
   AuditChecklistItem,
   BayMonitor,
   ComplianceAlert,
   EvidenceRecord,
   HumanSignOff,
+  IoTDeviceNode,
+  SlaRuleConfig,
+  StaffRosterMember,
 } from './types/ipc';
 import { computeChecklistSummary, formatEvidenceHash } from './utils/ipcEngine';
 import { OverviewDashboard } from './components/OverviewDashboard';
@@ -28,10 +37,11 @@ import { VigilanceMonitor } from './components/VigilanceMonitor';
 import { MobileAuditChecklist } from './components/MobileAuditChecklist';
 import { EscalationQueue } from './components/EscalationQueue';
 import { EvidenceLedger } from './components/EvidenceLedger';
+import { AdminConsole } from './components/AdminConsole';
 import { TutorialModal } from './components/TutorialModal';
 
-type TabKey = 'overview' | 'vigilance' | 'checklist' | 'escalations' | 'evidence';
-type SeoSlug = 'overview' | 'edge-vigilance' | 'mobile-audit' | 'escalations' | 'evidence-ledger';
+type TabKey = 'overview' | 'vigilance' | 'checklist' | 'escalations' | 'evidence' | 'admin';
+type SeoSlug = 'overview' | 'edge-vigilance' | 'mobile-audit' | 'escalations' | 'evidence-ledger' | 'admin';
 
 const TAB_TO_SLUG: Record<TabKey, SeoSlug> = {
   overview: 'overview',
@@ -39,6 +49,7 @@ const TAB_TO_SLUG: Record<TabKey, SeoSlug> = {
   checklist: 'mobile-audit',
   escalations: 'escalations',
   evidence: 'evidence-ledger',
+  admin: 'admin',
 };
 
 const SLUG_TO_TAB: Record<string, TabKey> = {
@@ -50,6 +61,7 @@ const SLUG_TO_TAB: Record<string, TabKey> = {
   escalations: 'escalations',
   'evidence-ledger': 'evidence',
   evidence: 'evidence',
+  admin: 'admin',
 };
 
 const TAB_TITLES: Record<TabKey, string> = {
@@ -58,6 +70,7 @@ const TAB_TITLES: Record<TabKey, string> = {
   checklist: 'WHO Safe Childbirth & LaQshya Mobile Audit | MatriSuraksha IPC',
   escalations: 'Tiered Escalation & HICC Sign-Off Queue | MatriSuraksha IPC',
   evidence: 'Immutable SHA-256 IPC Evidence Ledger | MatriSuraksha IPC',
+  admin: 'HICC & NHM Assam Admin Governance Console | MatriSuraksha IPC',
 };
 
 function resolveInitialRoute(): { tab: TabKey; tutorialOpen: boolean } {
@@ -84,6 +97,10 @@ export function App() {
   const [alerts, setAlerts] = useState<ComplianceAlert[]>(INITIAL_ALERTS);
   const [checklist, setChecklist] = useState<AuditChecklistItem[]>(INITIAL_CHECKLIST);
   const [evidence, setEvidence] = useState<EvidenceRecord[]>(INITIAL_EVIDENCE);
+  const [roster, setRoster] = useState<StaffRosterMember[]>(INITIAL_ROSTER);
+  const [slaConfig, setSlaConfig] = useState<SlaRuleConfig>(INITIAL_SLA_CONFIG);
+  const [devices, setDevices] = useState<IoTDeviceNode[]>(INITIAL_DEVICES);
+  const [adminAudit, setAdminAudit] = useState<AdminAuditEntry[]>(INITIAL_ADMIN_AUDIT);
 
   useEffect(() => {
     const handlePopState = () => {
@@ -299,12 +316,64 @@ export function App() {
     }
   };
 
+  const appendAdminAudit = (action: string, target: string) => {
+    const nowTime = new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' }) + ' IST';
+    setAdminAudit((prev) => [
+      {
+        id: `ADM-${402 + prev.length}`,
+        timestamp: `2026-11-29 ${nowTime}`,
+        actor: 'Kalyanjit Hatibaruah (State NHM Admin)',
+        action,
+        target,
+        sha256Short: formatEvidenceHash(`${action}-${target}-${Date.now()}`),
+      },
+      ...prev,
+    ]);
+  };
+
+  const handleAddRosterMember = (member: Omit<StaffRosterMember, 'id'>) => {
+    setRoster((prev) => [{ ...member, id: `USR-${106 + prev.length}` }, ...prev]);
+    appendAdminAudit(`Added ${member.name} (${member.role}, ${member.shift} shift)`, member.facilityId);
+  };
+
+  const handleToggleRosterActive = (id: string) => {
+    const target = roster.find((m) => m.id === id);
+    setRoster((prev) => prev.map((m) => (m.id === id ? { ...m, active: !m.active } : m)));
+    if (target) {
+      appendAdminAudit(
+        `${target.active ? 'Suspended' : 'Activated'} RBAC access for ${target.name}`,
+        target.facilityId
+      );
+    }
+  };
+
+  const handleUpdateSlaConfig = (next: SlaRuleConfig) => {
+    setSlaConfig(next);
+    appendAdminAudit(
+      `Updated SLA (Disinfection ${next.disinfectionSlaMins}m, Autoclave ${next.autoclaveMinTempC}°C, Surge=${next.emergencySurgeMode})`,
+      'All 4 Pilot Facilities'
+    );
+  };
+
+  const handleAddChecklistItem = (item: Omit<AuditChecklistItem, 'id' | 'status'>) => {
+    setChecklist((prev) => [...prev, { ...item, id: `chk-${prev.length + 1}`, status: 'pending' }]);
+    appendAdminAudit(`Added checklist item: "${item.label}" (${item.standardRef})`, item.pausePoint);
+  };
+
+  const handlePingDevices = () => {
+    setDevices((prev) =>
+      prev.map((d) => ({ ...d, status: 'Online', lastHeartbeat: 'Just now' }))
+    );
+    appendAdminAudit('Executed fleet heartbeat & privacy mask verification', 'Edge & IoT Fleet');
+  };
+
   const navItems: { key: TabKey; slug: SeoSlug; label: string; icon: typeof LayoutDashboard; badge?: number }[] = [
     { key: 'overview', slug: 'overview', label: 'NHM & Facility Dashboard', icon: LayoutDashboard },
     { key: 'vigilance', slug: 'edge-vigilance', label: 'Live Edge Vigilance', icon: Activity },
     { key: 'checklist', slug: 'mobile-audit', label: 'Mobile IPC Audit', icon: ClipboardCheck },
     { key: 'escalations', slug: 'escalations', label: 'Escalation & Sign-Off', icon: AlertTriangle, badge: openAlertsCount },
     { key: 'evidence', slug: 'evidence-ledger', label: 'Evidence Ledger', icon: FileCheck2 },
+    { key: 'admin', slug: 'admin', label: 'Admin Console', icon: Settings },
   ];
 
   return (
@@ -418,6 +487,21 @@ export function App() {
           <EscalationQueue alerts={visibleAlerts} onSignOffAlert={handleSignOffAlert} />
         )}
         {activeTab === 'evidence' && <EvidenceLedger records={evidence} />}
+        {activeTab === 'admin' && (
+          <AdminConsole
+            facilities={PILOT_FACILITIES}
+            roster={roster}
+            slaConfig={slaConfig}
+            devices={devices}
+            alerts={alerts}
+            adminAudit={adminAudit}
+            onAddRosterMember={handleAddRosterMember}
+            onToggleRosterActive={handleToggleRosterActive}
+            onUpdateSlaConfig={handleUpdateSlaConfig}
+            onAddChecklistItem={handleAddChecklistItem}
+            onPingDevices={handlePingDevices}
+          />
+        )}
       </main>
 
       {/* Footer with Disclaimer, Copyright, and Lead Applicant */}

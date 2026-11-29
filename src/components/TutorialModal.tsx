@@ -1,9 +1,9 @@
-import { Activity, AlertTriangle, BookOpen, ClipboardCheck, FileCheck2, LayoutDashboard, ShieldCheck, X } from 'lucide-react';
+import { Activity, AlertTriangle, BookOpen, ClipboardCheck, FileCheck2, LayoutDashboard, Settings, ShieldCheck, X } from 'lucide-react';
 
 interface TutorialModalProps {
   isOpen: boolean;
   onClose: () => void;
-  onNavigateSlug: (slug: 'overview' | 'edge-vigilance' | 'mobile-audit' | 'escalations' | 'evidence-ledger') => void;
+  onNavigateSlug: (slug: 'overview' | 'edge-vigilance' | 'mobile-audit' | 'escalations' | 'evidence-ledger' | 'admin') => void;
 }
 
 export function TutorialModal({ isOpen, onClose, onNavigateSlug }: TutorialModalProps) {
@@ -39,6 +39,12 @@ export function TutorialModal({ isOpen, onClose, onNavigateSlug }: TutorialModal
       title: '5. Immutable SHA-256 Evidence Ledger',
       slug: 'evidence-ledger' as const,
       desc: 'Search all automated and manual compliance events, verify tamper-evident hashes, and click "Export CSV" for LaQshya, Kayakalp, or HICC audit inspections.',
+    },
+    {
+      icon: Settings,
+      title: '6. HICC & NHM Governance Admin Console',
+      slug: 'admin' as const,
+      desc: 'Manage RBAC staff rosters, Emergency Surge Mode, SLA thresholds, custom LaQshya checklist items, Edge/IoT fleet health, clinical override reviews, and LaQshya dossier exports.',
     },
   ];
 

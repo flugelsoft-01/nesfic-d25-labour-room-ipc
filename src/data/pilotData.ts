@@ -1,4 +1,14 @@
-import type { AuditChecklistItem, BayMonitor, ComplianceAlert, EvidenceRecord, Facility } from '../types/ipc';
+import type {
+  AdminAuditEntry,
+  AuditChecklistItem,
+  BayMonitor,
+  ComplianceAlert,
+  EvidenceRecord,
+  Facility,
+  IoTDeviceNode,
+  SlaRuleConfig,
+  StaffRosterMember,
+} from '../types/ipc';
 
 export const PILOT_FACILITIES: Facility[] = [
   {
@@ -351,5 +361,88 @@ export const INITIAL_EVIDENCE: EvidenceRecord[] = [
     status: 'Compliant',
     reviewer: 'Dr. S. Hazarika',
     sha256Short: 'e512a8c0',
+  },
+];
+
+export const INITIAL_ROSTER: StaffRosterMember[] = [
+  { id: 'USR-101', name: 'Sr. Anjali Das', role: 'IPC Link Nurse', facilityId: 'gmch', shift: 'Morning', active: true },
+  { id: 'USR-102', name: 'Sr. P. Kalita', role: 'LR/OT In-Charge', facilityId: 'gmch', shift: 'Morning', active: true },
+  { id: 'USR-103', name: 'Dr. R. Bora', role: 'HICC Nodal Officer', facilityId: 'nagaon-dh', shift: 'Morning', active: true },
+  { id: 'USR-104', name: 'Sr. M. Gogoi', role: 'LR/OT In-Charge', facilityId: 'amch', shift: 'Evening', active: true },
+  { id: 'USR-105', name: 'Kalyanjit Hatibaruah', role: 'State NHM Admin', facilityId: 'gmch', shift: 'Morning', active: true },
+];
+
+export const INITIAL_SLA_CONFIG: SlaRuleConfig = {
+  disinfectionSlaMins: 20,
+  autoclaveMinTempC: 121,
+  tier1TimeoutMins: 10,
+  tier2TimeoutMins: 25,
+  tier3TimeoutMins: 60,
+  emergencySurgeMode: false,
+};
+
+export const INITIAL_DEVICES: IoTDeviceNode[] = [
+  {
+    id: 'EDGE-GMCH-01',
+    facilityId: 'gmch',
+    unitName: 'GMCH · LR Bay 1',
+    deviceType: 'Edge CV Box',
+    status: 'Online',
+    upsBatteryPct: 98,
+    firmware: 'v2.4.1-zero-vid',
+    lastHeartbeat: '12s ago',
+    privacyMaskVerified: true,
+  },
+  {
+    id: 'AUTO-NAGAON-02',
+    facilityId: 'nagaon-dh',
+    unitName: 'Nagaon DH · CSSD Sub-Unit',
+    deviceType: 'Autoclave Probe',
+    status: 'Online',
+    upsBatteryPct: 91,
+    firmware: 'v1.8.0-mqtt',
+    lastHeartbeat: '24s ago',
+    privacyMaskVerified: true,
+  },
+  {
+    id: 'ABHR-AMCH-04',
+    facilityId: 'amch',
+    unitName: 'AMCH · LR Bay 2 Scrub',
+    deviceType: 'ABHR Optical Sensor',
+    status: 'Online',
+    upsBatteryPct: 86,
+    firmware: 'v1.3.2',
+    lastHeartbeat: '45s ago',
+    privacyMaskVerified: true,
+  },
+  {
+    id: 'EDGE-JORHAT-01',
+    facilityId: 'jorhat-dh',
+    unitName: 'Jorhat DH · Maternity OT-1',
+    deviceType: 'Edge CV Box',
+    status: 'Offline Queue',
+    upsBatteryPct: 74,
+    firmware: 'v2.4.1-zero-vid',
+    lastHeartbeat: '6m ago',
+    privacyMaskVerified: true,
+  },
+];
+
+export const INITIAL_ADMIN_AUDIT: AdminAuditEntry[] = [
+  {
+    id: 'ADM-401',
+    timestamp: '2026-11-29 07:00 IST',
+    actor: 'Kalyanjit Hatibaruah (State NHM Admin)',
+    action: 'Verified zero-video privacy masks across 4 pilot sites',
+    target: 'Edge CV Fleet',
+    sha256Short: 'a91f4c22',
+  },
+  {
+    id: 'ADM-400',
+    timestamp: '2026-11-29 06:45 IST',
+    actor: 'Dr. R. Bora (HICC Nodal Officer)',
+    action: 'Set LaQshya post-delivery disinfection SLA to 20 min',
+    target: 'Nagaon BP Civil Hospital',
+    sha256Short: '7d3e11b9',
   },
 ];

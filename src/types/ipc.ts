@@ -100,3 +100,49 @@ export interface EvidenceRecord {
   reviewer: string;
   sha256Short: string;
 }
+
+export type StaffRole =
+  | 'Staff Nurse'
+  | 'IPC Link Nurse'
+  | 'LR/OT In-Charge'
+  | 'HICC Nodal Officer'
+  | 'State NHM Admin';
+
+export interface StaffRosterMember {
+  id: string;
+  name: string;
+  role: StaffRole;
+  facilityId: string;
+  shift: 'Morning' | 'Evening' | 'Night';
+  active: boolean;
+}
+
+export interface SlaRuleConfig {
+  disinfectionSlaMins: number;
+  autoclaveMinTempC: number;
+  tier1TimeoutMins: number;
+  tier2TimeoutMins: number;
+  tier3TimeoutMins: number;
+  emergencySurgeMode: boolean;
+}
+
+export interface IoTDeviceNode {
+  id: string;
+  facilityId: string;
+  unitName: string;
+  deviceType: 'Edge CV Box' | 'Autoclave Probe' | 'ABHR Optical Sensor' | 'BMW Smart Bin';
+  status: 'Online' | 'Offline Queue';
+  upsBatteryPct: number;
+  firmware: string;
+  lastHeartbeat: string;
+  privacyMaskVerified: boolean;
+}
+
+export interface AdminAuditEntry {
+  id: string;
+  timestamp: string;
+  actor: string;
+  action: string;
+  target: string;
+  sha256Short: string;
+}
