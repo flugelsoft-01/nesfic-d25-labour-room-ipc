@@ -25,6 +25,15 @@ def md_inline_to_html(text: str) -> str:
     return escaped
 
 
+def diagram_or_jpg(jpg_name: str, svg_fallback: str, alt: str) -> str:
+    jpg_path = os.path.join(DIAGRAMS_DIR, jpg_name)
+    if os.path.exists(jpg_path):
+        with open(jpg_path, "rb") as f:
+            b64 = base64.b64encode(f.read()).decode("ascii")
+        return f'<img src="data:image/jpeg;base64,{b64}" alt="{html.escape(alt)}" style="width:100%;height:auto;border-radius:6px;border:1px solid #e2e8f0;" />'
+    return svg_fallback
+
+
 def render_proposal_html() -> str:
     md_path = os.path.join(DOCS_DIR, "NESFIC-D-25-Proposal.md")
     with open(md_path, "r", encoding="utf-8") as f:
@@ -90,13 +99,13 @@ def render_proposal_html() -> str:
 
         extra_visual = ""
         if title.startswith("1."):
-            extra_visual = f'<div class="diagram-wrap">{before_after_workflow_svg()}</div>'
+            extra_visual = f'<div class="diagram-wrap">{diagram_or_jpg("01-before-after-workflow.jpg", before_after_workflow_svg(), "Before vs After IPC Workflow")}</div>'
         elif title.startswith("3."):
-            extra_visual = f'<div class="diagram-wrap">{labour_room_zone_map_svg()}</div>'
+            extra_visual = f'<div class="diagram-wrap">{diagram_or_jpg("03-labour-room-zone-map.jpg", labour_room_zone_map_svg(), "Labour Room & OT Zone Map")}</div>'
         elif title.startswith("6."):
-            extra_visual = f'<div class="diagram-wrap">{pilot_gantt_svg()}</div>'
+            extra_visual = f'<div class="diagram-wrap">{diagram_or_jpg("06-pilot-gantt.jpg", pilot_gantt_svg(), "24-Week Pilot Gantt Chart")}</div>'
         elif title.startswith("10."):
-            extra_visual = f'<div class="diagram-wrap">{privacy_edge_cv_svg()}</div>'
+            extra_visual = f'<div class="diagram-wrap">{diagram_or_jpg("02-privacy-edge-cv.jpg", privacy_edge_cv_svg(), "Privacy-by-Design Edge AI")}</div>'
 
         sec_html_parts.append(
             f"""
@@ -298,27 +307,27 @@ def render_pow_html() -> str:
 
   <h2>4. Privacy-by-Design, Facility Zone Map, Escalation &amp; Pilot Roadmap</h2>
   <div class="shot-card">
-    {before_after_workflow_svg()}
+    {diagram_or_jpg("01-before-after-workflow.jpg", before_after_workflow_svg(), "Before vs After Clinical IPC Workflow")}
     <p class="caption">Diagram A: Before vs. After Clinical IPC Workflow Transformation</p>
   </div>
   <div class="shot-card">
-    {privacy_edge_cv_svg()}
+    {diagram_or_jpg("02-privacy-edge-cv.jpg", privacy_edge_cv_svg(), "Privacy-Preserving Edge CV Architecture")}
     <p class="caption">Diagram B: Privacy-Preserving Edge CV Architecture (Zero Raw Video Retention)</p>
   </div>
   <div class="shot-card">
-    {labour_room_zone_map_svg()}
+    {diagram_or_jpg("03-labour-room-zone-map.jpg", labour_room_zone_map_svg(), "Labour Room & OT Physical Sensor Map")}
     <p class="caption">Diagram C: Labour Room, Maternity OT, Newborn Corner &amp; CSSD Physical Sensor Map</p>
   </div>
   <div class="shot-card">
-    {escalation_flowchart_svg()}
+    {diagram_or_jpg("04-escalation-flowchart.jpg", escalation_flowchart_svg(), "4-Tier SLA Escalation & Clinical Override")}
     <p class="caption">Diagram D: 4-Tier SLA Escalation &amp; 1-Tap Clinical Exception Override</p>
   </div>
   <div class="shot-card">
-    {hardware_kit_bom_svg()}
+    {diagram_or_jpg("05-hardware-kit-bom.jpg", hardware_kit_bom_svg(), "Per-Hospital Edge & IoT Hardware Kit")}
     <p class="caption">Diagram E: Per-Hospital Edge &amp; IoT Hardware Kit (Indicative BOM)</p>
   </div>
   <div class="shot-card">
-    {pilot_gantt_svg()}
+    {diagram_or_jpg("06-pilot-gantt.jpg", pilot_gantt_svg(), "24-Week Pilot Execution & Validation Roadmap")}
     <p class="caption">Diagram F: 24-Week Pilot Execution &amp; Validation Roadmap (2 Medical Colleges + 2 DHs)</p>
   </div>
 

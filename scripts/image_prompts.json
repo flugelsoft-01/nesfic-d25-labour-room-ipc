@@ -1,0 +1,44 @@
+[
+  {
+    "chapter": 1,
+    "section": "Problem & Solution Workflow",
+    "filename": "01-before-after-workflow.jpg",
+    "title": "MatriSuraksha IPC: From Paper Audits to Continuous Vigilance",
+    "prompt": "A high-impact 16:9 widescreen technological healthcare infographic on a clean white and light-gray blueprint grid background titled MATRISURAKSHA IPC: FROM PAPER AUDITS TO CONTINUOUS VIGILANCE. Split into two contrasting halves connected by a central arrow: Left side (coral/rose accent) titled BEFORE: RETROSPECTIVE PAPER AUDITS with 3 clean flat vector boxes showing overloaded labour room staff, backfilled end-of-shift paper registers, and delayed monthly HICC review leading to maternal/neonatal sepsis risk. Right side (emerald/teal accent) titled AFTER: CONTINUOUS EDGE-AI & MOBILE VIGILANCE with 3 clean flat vector boxes showing zero-video Edge CV + Autoclave IoT + 60s Mobile LaQshya Audit, real-time Tier 1-4 SLA escalation nudges, and immediate CAPA with SHA-256 NHM Assam dashboard. Clean 2D flat vector aesthetic, bold dark navy typography, crisp icons."
+  },
+  {
+    "chapter": 2,
+    "section": "Privacy & Compliance",
+    "filename": "02-privacy-edge-cv.jpg",
+    "title": "Privacy-by-Design Edge AI: Zero Raw Video Retention",
+    "prompt": "A high-impact 16:9 widescreen technological architecture infographic on a clean white and light-gray blueprint grid background titled PRIVACY-BY-DESIGN EDGE AI: ZERO RAW VIDEO RETENTION. Side-by-side comparison: Left panel (red/coral border) titled STANDARD CLOUD CCTV (REJECTED) showing a camera streaming identifiable patient and nurse silhouettes to the cloud, labeled Raw Video Stored - Patient Dignity Risk - DPDP Act Non-Compliant. Right panel (teal/emerald border) titled MATRISURAKSHA EDGE NODE (APPROVED) showing an overhead privacy-masked sensor feeding an on-edge RAM box with glowing cyan skeleton pose keypoints only, discarding frames in milliseconds, and outputting only a small JSON Metadata card (zone: LR-Bay-1, abhr_rub: true, ppe_ok: true, video_saved: 0B), labeled Zero PII - DPDP Act 2023 Compliant. Clean 2D flat vector aesthetic, bold dark navy typography, crisp lines."
+  },
+  {
+    "chapter": 3,
+    "section": "Facility Zone Map",
+    "filename": "03-labour-room-zone-map.jpg",
+    "title": "Labour Room & Maternity OT Physical Sensor & Edge Zone Map",
+    "prompt": "A high-impact 16:9 widescreen isometric 2D architectural healthcare infographic on a clean white and light-gray blueprint grid background titled LABOUR ROOM & MATERNITY OT PHYSICAL SENSOR & EDGE ZONE MAP. Show 4 color-coded interconnected hospital zones: 1) Scrub & Entry Zone (Cyan): ABHR Optical Dispenser Sensor (WHO Moment 1 & 2) + PPE Check Zone; 2) Delivery Bay / Maternity OT (Teal): Overhead Privacy-Masked Edge CV Node + 20-min 0.5% Chlorine SLA Timer + Nurse Mobile Tablet (LaQshya); 3) Newborn Care Corner (Indigo): Radiant Warmer Sanitization + Sterile Cord Care Audit; 4) CSSD & Utility (Amber): External Autoclave Thermal Probe (121C/134C IoT) + Colour-Coded BMW Smart Bins. Clean 2D flat vector aesthetic, bold dark navy typography, crisp vector icons."
+  },
+  {
+    "chapter": 4,
+    "section": "Escalation & Human Oversight",
+    "filename": "04-escalation-flowchart.jpg",
+    "title": "4-Tier SLA Escalation & Human-in-the-Loop Oversight",
+    "prompt": "A high-impact 16:9 widescreen technological workflow infographic on a clean white and light-gray blueprint grid background titled 4-TIER SLA ESCALATION & HUMAN-IN-THE-LOOP OVERSIGHT. Show 4 progressive horizontal stages connected by arrows: Tier 1 (0-10 min, Teal): Bay Staff Nurse - Gentle Bay Chime & Mobile Nudge; Tier 2 (10-25 min, Amber): LR / OT In-Charge - Shift Alert & CAPA Assignment; Tier 3 (25-60 min, Rose): HICC Nodal Officer & MS - Facility Review & Sign-Off; Tier 4 (>60 min, Indigo): District & NHM Assam Dashboard - Cross-Facility Bottleneck View. Include a prominent bottom safeguard banner: 1-TAP CLINICAL EXCEPTION OVERRIDE: Supports - Never Replaces - Clinicians During Obstetric Emergencies. Clean 2D flat vector aesthetic, bold dark navy typography."
+  },
+  {
+    "chapter": 5,
+    "section": "Hardware & IoT Kit",
+    "filename": "05-hardware-kit-bom.jpg",
+    "title": "Per-Hospital Edge & IoT Pilot Kit (~INR 2.2-2.8 Lakh / Facility)",
+    "prompt": "A high-impact 16:9 widescreen hardware and IoT architecture infographic on a clean white and light-gray blueprint grid background titled PER-HOSPITAL EDGE & IOT PILOT KIT (~INR 2.2-2.8 LAKH / FACILITY). Show 4 structured hardware module cards connected to a central Hospital Local Gateway: 1) Edge AI Compute Box (Teal): Orin Nano / Hailo NPU, UPS-backed gateway, INR 18k-25k/unit; 2) Privacy Optical Bay Sensors (Cyan): Wide-angle hardware privacy mask, on-edge RAM inference; 3) Autoclave & ABHR IoT Probes (Amber): External K-type thermal probe 121C/134C, dispenser & BMW triggers, MQTT/TLS; 4) Ruggedized Nurse Audit Tablets (Indigo): 2 tablets/unit, Offline-first PWA, LaQshya & WHO SCC. Clean 2D flat vector aesthetic, bold dark navy typography."
+  },
+  {
+    "chapter": 6,
+    "section": "Pilot Roadmap",
+    "filename": "06-pilot-gantt.jpg",
+    "title": "24-Week Assam Pilot Roadmap: 2 Medical Colleges + 2 District Hospitals",
+    "prompt": "A high-impact 16:9 widescreen project roadmap infographic on a clean white and light-gray blueprint grid background titled 24-WEEK ASSAM PILOT ROADMAP: 2 MEDICAL COLLEGES + 2 DISTRICT HOSPITALS. Show a clean 5-phase horizontal Gantt timeline across Weeks 1 to 24: Phase 1 (W1-4, Teal): Clinical Alignment & DPIA -> Milestone M1 Site Sign-Off; Phase 2 (W5-10, Blue): Edge CV, IoT & Cloud Build -> Milestone M2 Bench Validation; Phase 3 (W11-14, Amber): Shadow Mode in 2 Sites -> Milestone M3 >=90% Accuracy; Phase 4 (W15-20, Indigo): Live Pilot in All 4 Sites -> Milestone M4 Validation Ready; Phase 5 (W21-24, Emerald): Evaluation & Statewide NHM Assam Scale -> Milestone M5 Final Report. Clean 2D flat vector aesthetic, bold dark navy typography, crisp timeline bars."
+  }
+]
