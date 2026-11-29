@@ -219,6 +219,7 @@ def render_pow_html() -> str:
     <p><strong>Challenge ID:</strong> Stream 1 &middot; NESFIC-D-25 (Monitoring IPC Compliance in Labour Rooms &amp; Maternity OTs)</p>
     <p><strong>Department:</strong> Health &amp; Family Welfare Department, Govt. of Assam &ndash; NHM Assam</p>
     <p><strong>Lead Applicant:</strong> Kalyanjit Hatibaruah &middot; <strong>Organization:</strong> Flugelsoft Labs</p>
+    <p><strong>Live Prototype URL:</strong> https://nesfic-d25-labour-room-ipc.pages.dev</p>
     <p><strong>Artifact Scope:</strong> Working MVP Application, Architecture, User Journey, Live Screenshots &amp; Automated Test Evidence</p>
   </div>
 

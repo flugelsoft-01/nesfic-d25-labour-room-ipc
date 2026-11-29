@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://matrisuraksha-ipc.flugelsoft.in/sitemap.xml
+Sitemap: https://nesfic-d25-labour-room-ipc.pages.dev/sitemap.xml
