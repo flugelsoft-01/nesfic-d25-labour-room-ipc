@@ -4,6 +4,7 @@ import {
   AlertTriangle,
   BookOpen,
   ClipboardCheck,
+  Cpu,
   FileCheck2,
   LayoutDashboard,
   Settings,
@@ -38,10 +39,18 @@ import { MobileAuditChecklist } from './components/MobileAuditChecklist';
 import { EscalationQueue } from './components/EscalationQueue';
 import { EvidenceLedger } from './components/EvidenceLedger';
 import { AdminConsole } from './components/AdminConsole';
+import { TechnicalGuide } from './components/TechnicalGuide';
 import { TutorialModal } from './components/TutorialModal';
 
-type TabKey = 'overview' | 'vigilance' | 'checklist' | 'escalations' | 'evidence' | 'admin';
-type SeoSlug = 'overview' | 'edge-vigilance' | 'mobile-audit' | 'escalations' | 'evidence-ledger' | 'admin';
+type TabKey = 'overview' | 'vigilance' | 'checklist' | 'escalations' | 'evidence' | 'admin' | 'technical';
+type SeoSlug =
+  | 'overview'
+  | 'edge-vigilance'
+  | 'mobile-audit'
+  | 'escalations'
+  | 'evidence-ledger'
+  | 'admin'
+  | 'technical';
 
 const TAB_TO_SLUG: Record<TabKey, SeoSlug> = {
   overview: 'overview',
@@ -50,6 +59,7 @@ const TAB_TO_SLUG: Record<TabKey, SeoSlug> = {
   escalations: 'escalations',
   evidence: 'evidence-ledger',
   admin: 'admin',
+  technical: 'technical',
 };
 
 const SLUG_TO_TAB: Record<string, TabKey> = {
@@ -62,6 +72,8 @@ const SLUG_TO_TAB: Record<string, TabKey> = {
   'evidence-ledger': 'evidence',
   evidence: 'evidence',
   admin: 'admin',
+  technical: 'technical',
+  glossary: 'technical',
 };
 
 const TAB_TITLES: Record<TabKey, string> = {
@@ -71,6 +83,7 @@ const TAB_TITLES: Record<TabKey, string> = {
   escalations: 'Tiered Escalation & HICC Sign-Off Queue | MatriSuraksha IPC',
   evidence: 'Immutable SHA-256 IPC Evidence Ledger | MatriSuraksha IPC',
   admin: 'HICC & NHM Assam Admin Governance Console | MatriSuraksha IPC',
+  technical: 'Technical Stack, Medical-Engineering, Formulas & Glossary | MatriSuraksha IPC',
 };
 
 function resolveInitialRoute(): { tab: TabKey; tutorialOpen: boolean } {
@@ -374,6 +387,7 @@ export function App() {
     { key: 'escalations', slug: 'escalations', label: 'Escalation & Sign-Off', icon: AlertTriangle, badge: openAlertsCount },
     { key: 'evidence', slug: 'evidence-ledger', label: 'Evidence Ledger', icon: FileCheck2 },
     { key: 'admin', slug: 'admin', label: 'Admin Console', icon: Settings },
+    { key: 'technical', slug: 'technical', label: 'Technical & Glossary', icon: Cpu },
   ];
 
   return (
@@ -408,6 +422,17 @@ export function App() {
           </a>
 
           <div className="flex flex-wrap items-center gap-2 text-xs">
+            <a
+              href="/technical"
+              onClick={(e) => {
+                e.preventDefault();
+                navigateToTab('technical');
+              }}
+              className="inline-flex items-center gap-1.5 rounded-lg border border-indigo-200 bg-indigo-50 px-3 py-1.5 font-semibold text-indigo-800 transition hover:bg-indigo-100"
+            >
+              <Cpu className="h-3.5 w-3.5" />
+              Technical &amp; Glossary
+            </a>
             <a
               href="/tutorial"
               onClick={openTutorial}
@@ -502,6 +527,7 @@ export function App() {
             onPingDevices={handlePingDevices}
           />
         )}
+        {activeTab === 'technical' && <TechnicalGuide />}
       </main>
 
       {/* Footer with Disclaimer, Copyright, and Lead Applicant */}
@@ -527,6 +553,17 @@ export function App() {
             </div>
             <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-slate-500">
               <span>Assam, India (IN-AS)</span>
+              <span>&middot;</span>
+              <a
+                href="/technical"
+                onClick={(e) => {
+                  e.preventDefault();
+                  navigateToTab('technical');
+                }}
+                className="font-medium text-indigo-700 hover:underline"
+              >
+                Technical &amp; Glossary
+              </a>
               <span>&middot;</span>
               <a
                 href="/tutorial"

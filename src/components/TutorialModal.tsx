@@ -3,7 +3,7 @@ import { Activity, AlertTriangle, BookOpen, ClipboardCheck, FileCheck2, LayoutDa
 interface TutorialModalProps {
   isOpen: boolean;
   onClose: () => void;
-  onNavigateSlug: (slug: 'overview' | 'edge-vigilance' | 'mobile-audit' | 'escalations' | 'evidence-ledger' | 'admin') => void;
+  onNavigateSlug: (slug: 'overview' | 'edge-vigilance' | 'mobile-audit' | 'escalations' | 'evidence-ledger' | 'admin' | 'technical') => void;
 }
 
 export function TutorialModal({ isOpen, onClose, onNavigateSlug }: TutorialModalProps) {
