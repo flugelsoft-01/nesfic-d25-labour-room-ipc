@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>NESFIC-D-25 Proposal — MatriSuraksha IPC</title>
+  <style>
+    @page { size: A4; margin: 14mm 15mm; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; color: #0f172a; line-height: 1.5; font-size: 10.5pt; margin: 0; }
+    .banner { background: linear-gradient(135deg, #0f766e, #115e59); color: #fff; padding: 20px 24px; border-radius: 10px; margin-bottom: 18px; }
+    .banner h1 { margin: 0 0 6px 0; font-size: 18pt; }
+    .banner p { margin: 2px 0; font-size: 9.5pt; opacity: 0.95; }
+    .card { border: 1px solid #cbd5e1; border-radius: 8px; padding: 14px 16px; margin-bottom: 14px; page-break-inside: avoid; background: #fff; }
+    .sec-head { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #e2e8f0; padding-bottom: 6px; margin-bottom: 8px; }
+    .sec-head h2 { margin: 0; font-size: 12pt; color: #0f766e; }
+    .wc-badge { background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; font-size: 8.5pt; font-weight: 600; padding: 2px 8px; border-radius: 999px; white-space: nowrap; }
+    .sec-body p { margin: 6px 0; }
+    .sec-body ul, .sec-body ol { margin: 6px 0 6px 18px; padding: 0; }
+    .sec-body li { margin: 3px 0; }
+    code { background: #f1f5f9; padding: 1px 4px; border-radius: 4px; font-size: 9pt; }
+  </style>
+</head>
+<body>
+  <div class="banner">
+    <h1>NESFIC-D-25 Proposal: MatriSuraksha IPC</h1>
+    <p><strong>Challenge:</strong> Monitoring Infection Prevention &amp; Control Compliance in Labour Rooms and Maternity OTs</p>
+    <p><strong>Challenge Owners:</strong> Health &amp; Family Welfare Department, Govt. of Assam – National Health Mission (NHM), Assam</p>
+    <p><strong>Lead Applicant:</strong> Kalyanjit Hatibaruah &middot; <strong>Organization:</strong> Flugelsoft Labs &middot; <strong>Format:</strong> 12 Sections (&le; 500 Words Each)</p>
+  </div>
+  
+            <section class="card">
+              <div class="sec-head">
+                <h2>1. Problem understanding &amp; user workflow</h2>
+                <span class="wc-badge">277 / 500 words</span>
+              </div>
+              <div class="sec-body">
+                <p>Maternal and neonatal sepsis remain leading, preventable causes of morbidity and mortality in institutional deliveries across Assam. While National Health Mission (NHM) facilities—spanning Medical Colleges, District Hospitals, and FRUs—mandate strict Infection Prevention and Control (IPC) protocols under <strong>LaQshya</strong>, <strong>Kayakalp</strong>, and the <strong>WHO Safe Childbirth Checklist (SCC)</strong>, routine adherence frequently erodes under high delivery volumes, shift handovers, night-duty fatigue, and emergency obstetric surges.</p><p><strong>Users &amp; Beneficiaries:</strong></p><ul><li><strong>Primary Beneficiaries:</strong> Pregnant women, parturient mothers, and newborns in labour rooms, maternity operating theatres (OTs), and Newborn Care Corners (NBCCs).</li><li><strong>Operational Users:</strong> Staff nurses, IPC link nurses, obstetricians, OT technicians, and housekeeping staff.</li><li><strong>Supervisory Stakeholders:</strong> Hospital Infection Control Committee (HICC) Nodal Officers, Medical Superintendents, District Nodal Officers, and NHM Assam state quality teams.</li></ul><p><strong>Current Workflow &amp; Specific Gaps:</strong></p><p>Currently, IPC compliance relies on retrospective paper registers, periodic manual LaQshya/Kayakalp checklists, and ad-hoc supervisory rounds. Three critical operational gaps persist:</p><ol><li><strong>Zero Continuous Visibility:</strong> Supervisors cannot verify in real time whether WHO 5 Moments hand hygiene, sterile gown/glove donning, post-delivery 0.5% chlorine surface disinfection, or autoclave sterilization cycles occurred between deliveries.</li><li><strong>Delayed Gap Detection:</strong> Lapses (e.g., an un-sanitized delivery table or sub-threshold autoclave cycle) are discovered days later during monthly HICC audits—after sepsis exposure has already occurred.</li><li><strong>Fragmented Evidence &amp; Escalation:</strong> Paper logs are prone to backfilling, lack tamper-evident timestamps, and offer no automated escalation when corrective actions are overdue.</li></ol><p><strong>Intended Outcome:</strong></p><p>MatriSuraksha IPC shifts facility IPC from retrospective paper auditing to continuous, real-time operational vigilance—enabling earlier detection of compliance gaps, faster corrective action, supervisory visibility across facilities, and measurable reduction in preventable maternal and neonatal infection risk, while strictly supporting (never replacing) clinical and HICC authority.</p><p>---</p>
+              </div>
+            </section>
+            
+            <section class="card">
+              <div class="sec-head">
+                <h2>2. Proposed solution &amp; key features</h2>
+                <span class="wc-badge">261 / 500 words</span>
+              </div>
+              <div class="sec-body">
+                <p><strong>MatriSuraksha IPC</strong> is an integrated, privacy-preserving AI-and-workflow vigilance platform purpose-built for Labour Rooms, Maternity OTs, and Newborn Care Corners. It combines <strong>Edge Computer Vision (CV)</strong>, <strong>low-cost IoT sterilization/dispenser sensors</strong>, and an <strong>offline-first mobile nurse audit app</strong> into a unified supervisory ecosystem.</p><p><strong>Main Modules &amp; Functions:</strong></p><ol><li><strong>Privacy-Preserving Edge-AI Vigilance Node:</strong> Compact on-premise edge compute units process anonymized skeletal pose and zone-occupancy signals locally—detecting pre-aseptic hand-rub (WHO Moment 2), sterile PPE adherence (gown, cap, mask, gloves), and post-delivery bay turnaround timers without storing or transmitting raw patient/staff video.</li><li><strong>CSSD &amp; Autoclave IoT Telemetry:</strong> Non-invasive thermal/pressure probes and smart biomedical waste (BMW) bin fill sensors verify 121°C/134°C sterilization cycles and colour-coded waste segregation in real time.</li><li><strong>Mobile-First LaQshya &amp; WHO SCC Audit App:</strong> Enables IPC link nurses to complete 4-pause-point Safe Childbirth and OT fumigation audits in under 60 seconds, with encrypted offline queuing for low-connectivity wards.</li><li><strong>Tiered Escalation &amp; Human-Review Engine:</strong> Automatically escalates missed or overdue controls across four SLA-bound tiers: <em>Bay Staff (0–10 min) → LR/OT In-Charge (10–25 min) → HICC Nodal Officer (25–60 min) → District/NHM Dashboard (&gt;60 min)</em>. Every alert requires human clinician verification, CAPA assignment, or documented clinical exception.</li><li><strong>Facility &amp; State NHM Dashboards + Immutable Ledger:</strong> Provides shift-wise compliance heatmaps, facility benchmarking, and SHA-256 hashed audit trails exportable for LaQshya/Kayakalp certification.</li></ol><p><strong>What Changes vs. Current Approach:</strong></p><p>Instead of static monthly paper tallies, staff receive gentle, immediate nudges before a sterile procedure begins, HICC officers gain live unit-level visibility, and NHM Assam obtains verifiable, cross-facility evidence of both compliance and timely corrective action.</p><p>---</p>
+              </div>
+            </section>
+            
+            <section class="card">
+              <div class="sec-head">
+                <h2>3. Describe User Journey, Wireframes, Prototype &amp; Proof of Work</h2>
+                <span class="wc-badge">270 / 500 words</span>
+              </div>
+              <div class="sec-body">
+                <p><strong>Proposed User Journey:</strong></p><ol><li><strong>Pre-Procedure &amp; Delivery (Edge Vigilance):</strong> As a clinician enters the sterile delivery or OT zone, the Edge CV node verifies ABHR dispenser activation and sterile PPE locally. If skipped, a non-intrusive visual/audio bay chime alerts the team immediately (Tier 1) without disrupting emergency care.</li><li><strong>Pause-Point Mobile Audit (Nurse Workflow):</strong> During admission, pre-pushing/C-section, post-birth, and turnaround, the IPC link nurse taps Pass/Fail/N/A on the mobile checklist. Any <code>Fail</code> item immediately generates a Corrective and Preventive Action (CAPA) ticket.</li><li><strong>Post-Delivery Turnaround &amp; Sterilization:</strong> Once the bay transitions to turnaround, a 20-minute LaQshya disinfection SLA timer starts. Simultaneously, autoclave IoT probes confirm ≥121°C/134°C cycles for delivery trays.</li><li><strong>Escalation &amp; Human Sign-Off (HICC Workflow):</strong> If surface disinfection or autoclave verification breaches SLA, Tier 2/3 alerts route to the LR/OT In-Charge and HICC Nodal Officer, who review the anonymized event, confirm CAPA completion, or log a clinical exception override.</li><li><strong>Supervisory Review (NHM Assam):</strong> Facility Medical Superintendents and State NHM teams monitor shift-wise IPC indices across Medical Colleges and District Hospitals and export tamper-evident compliance reports.</li></ol><p><strong>Prototype &amp; Proof of Work Evidence:</strong></p><p>A working web application prototype (<strong>MatriSuraksha IPC v1.0</strong>) has been built and verified, featuring all five modules: (a) NHM &amp; Facility Supervisory Dashboard covering 4 Assam pilot sites (GMCH, AMCH, Nagaon BPCH, Jorhat DH), (b) Live Edge-AI Bay Monitor with interactive fault simulation, (c) WHO/LaQshya Mobile Audit Checklist with offline queue mode, (d) Tiered Human-in-the-Loop Escalation Queue, and (e) Immutable SHA-256 Evidence Ledger with CSV export. Automated unit tests (4/4 passing) and production builds are verified and documented in the attached <strong>Proof of Work PDF</strong>.</p><p>---</p>
+              </div>
+            </section>
+            
+            <section class="card">
+              <div class="sec-head">
+                <h2>4. Technology &amp; solution architecture</h2>
+                <span class="wc-badge">232 / 500 words</span>
+              </div>
+              <div class="sec-body">
+                <p>MatriSuraksha IPC uses a modular, edge-first, cloud-synced architecture engineered for public hospital constraints (intermittent Wi-Fi, strict patient privacy, and zero disruption to clinical workflows):</p><ul><li><strong>Frontend &amp; Supervisory Portal:</strong> React 19, TypeScript, Vite, and Tailwind CSS delivering a responsive single-page application for both desktop HICC/NHM dashboards and mobile/tablet nurse audit screens, with IndexedDB/Service Worker offline-first queuing.</li><li><strong>Edge AI &amp; Computer Vision Layer:</strong> On-premise Edge AI box (e.g., NVIDIA Jetson Orin Nano / Hailo-8 NPU) running quantized pose-estimation (YOLOv8-pose / MediaPipe) and zone-dwell heuristics at 15 FPS. <strong>Crucially, all video frames are discarded in RAM within milliseconds</strong>—only anonymized JSON event telemetry (e.g., <code>moment2_hand_rub: false</code>, <code>bay_occupancy: turnaround</code>) leaves the device.</li><li><strong>IoT &amp; Sensor Integration:</strong> ESP32/MQTT-based non-invasive K-type thermocouple probes for autoclaves, optical/ToF sensors on ABHR dispensers, and load/ultrasonic sensors on biomedical waste bins, communicating over local encrypted MQTT/TLS to the hospital edge gateway.</li><li><strong>Backend &amp; Rules Engine:</strong> FastAPI / Node.js microservices implementing the deterministic SLA Escalation Engine, role-based access control (RBAC), and HL7 FHIR-compatible audit event schemas.</li><li><strong>Data Storage &amp; Immutability:</strong> PostgreSQL (TimescaleDB) for time-series compliance telemetry and audit logs, with SHA-256 hash-chaining of each observation and human sign-off record.</li><li><strong>Hosting &amp; Interoperability:</strong> Hybrid deployment—on-premise edge gateway at each hospital (ensuring 100% continuity during internet outages) syncing encrypted metadata to NIC / MeghRaj (GI Cloud) or State Data Centre Assam, with REST APIs ready for LaQshya/NHM portal integration.</li></ul><p>---</p>
+              </div>
+            </section>
+            
+            <section class="card">
+              <div class="sec-head">
+                <h2>5. Development methodology &amp; intermediate steps</h2>
+                <span class="wc-badge">226 / 500 words</span>
+              </div>
+              <div class="sec-body">
+                <p>We follow an agile, clinician-co-designed, 5-stage methodology tailored to high-acuity public healthcare environments:</p><ol><li><strong>Stage 1 — Discovery &amp; Clinical Workflow Mapping:</strong> Conduct observational shadowing in 1 Medical College and 1 District Hospital labour room/OT in Assam; map exact physical zones (scrub sink, delivery table, newborn corner, autoclave room) and formalize LaQshya/WHO SCC rules with HICC Nodal Officers. <em>Output:</em> Approved Clinical Requirements &amp; Privacy DPIA Specification.</li><li><strong>Stage 2 — UX Wireframing &amp; Rules Engine Design:</strong> Co-design zero-friction nurse mobile screens (&lt;60s audit time) and alert fatigue thresholds (preventing alarm overload during obstetric emergencies). <em>Output:</em> Clickable UI Prototype &amp; Deterministic SLA Matrix.</li><li><strong>Stage 3 — Functional MVP &amp; Edge Simulation (Completed):</strong> Build the MatriSuraksha IPC web platform, automated escalation/scoring engine, mobile audit workflow, and edge-telemetry simulator. <em>Output:</em> Working MVP, Unit Test Suite, and Proof of Work PDF.</li><li><strong>Stage 4 — Edge Hardware &amp; IoT Integration (Shadow Mode):</strong> Pair Edge CV nodes and autoclave/ABHR sensors in shadow mode (logging silently without active alarms) to calibrate lighting, occlusion, and false-positive rates across day/night shifts. <em>Output:</em> Calibrated Edge Models &amp; Shadow Accuracy Report.</li><li><strong>Stage 5 — Live Pilot &amp; Iterative Refinement:</strong> Enable tiered alerts and HICC dashboards across the 4 pilot facilities, collect nurse usability feedback (SUS score), refine SLA timers, and harden offline sync before state-scale readiness. <em>Output:</em> Pilot Validation Report &amp; Deployment Playbook.</li></ol><p>---</p>
+              </div>
+            </section>
+            
+            <section class="card">
+              <div class="sec-head">
+                <h2>6. Development timeline &amp; milestones</h2>
+                <span class="wc-badge">240 / 500 words</span>
+              </div>
+              <div class="sec-body">
+                <p>A 24-week (6-month) execution plan takes the platform from current functional MVP to validated 4-site pilot readiness:</p><ul><li><strong>Weeks 1–4 (Phase 1: Clinical Alignment &amp; Permissions):</strong> Facility site surveys at 2 Medical Colleges and 2 District Hospitals; HICC ethics/privacy sign-off; finalize camera placement zones (non-patient-facing/masked) and autoclave sensor specs. <em>Milestone M1:</em> Site Readiness &amp; DPIA Approval.</li><li><strong>Weeks 5–10 (Phase 2: Backend, Edge CV &amp; IoT Build):</strong> Deploy production FastAPI/PostgreSQL backend on NIC/State Cloud; train and quantize privacy-preserving pose/PPE/dispenser models on synthetic &amp; consented lab data; assemble 8 Edge-IoT kits. <em>Milestone M2:</em> Integrated Hardware-Software Bench Validation.</li><li><strong>Weeks 11–14 (Phase 3: Shadow Deployment in 2 Facilities):</strong> Install kits in 1 Medical College and 1 District Hospital in silent shadow mode; benchmark Edge CV precision/recall against human HICC observers; validate offline-sync resilience. <em>Milestone M3:</em> Shadow-Mode Accuracy ≥90% &amp; Zero Clinical Disruption Sign-Off.</li><li><strong>Weeks 15–20 (Phase 4: Full 4-Site Live Pilot):</strong> Activate live Tier 1–4 alerts, mobile nurse audits, and NHM supervisory dashboards across all 4 pilot hospitals; conduct weekly HICC CAPA review cycles. <em>Milestone M4:</em> Solution Ready for Formal Departmental Validation (Week 18–20).</li><li><strong>Weeks 21–24 (Phase 5: Evaluation &amp; Scale Blueprint):</strong> Analyze pre/post compliance trends, alert response times, and nurse workload impact; deliver statewide NHM Assam rollout architecture and procurement BOM. <em>Milestone M5:</em> Final Pilot Validation Report.</li></ul><p><em>Key Dependencies:</em> Timely administrative/ethics permissions at pilot facilities, designated HICC nodal point-of-contact per hospital, and local power/mounting clearance for edge units.</p><p>---</p>
+              </div>
+            </section>
+            
+            <section class="card">
+              <div class="sec-head">
+                <h2>7. Data &amp; information requirements</h2>
+                <span class="wc-badge">203 / 500 words</span>
+              </div>
+              <div class="sec-body">
+                <p>No unconfirmed access to live patient electronic health records (EHRs) or personally identifiable information (PII) is assumed. MatriSuraksha IPC is designed to operate on <strong>operational compliance metadata</strong> rather than patient clinical records:</p><ul><li><strong>Facility &amp; Protocol Reference Data (Provided/Public):</strong> Standard LaQshya, Kayakalp, and WHO Safe Childbirth Checklist items; facility shift schedules; anonymized unit/bay identifiers; HICC escalation rosters.</li><li><strong>Computer Vision Training &amp; Calibration Data:</strong> Publicly available healthcare hand-hygiene/PPE datasets augmented with consented, staged lab/mannequin simulations (varying Assam hospital lighting and gown colours) for model training. During hospital deployment, <strong>no raw video is stored</strong>; only anonymized bounding-box/pose-keypoint metadata is processed transiently on-edge.</li><li><strong>IoT &amp; Checklist Operational Data:</strong> Autoclave temperature/duration time-series (CSV/MQTT JSON), ABHR dispenser actuation counts, BMW bin fill levels, and nurse mobile audit entries (<code>Pass/Fail/NA</code>, timestamp, role ID).</li><li><strong>Annotation &amp; Processing Needs:</strong> Approximately 2,000–3,000 staged, non-patient frames annotated for PPE/hand-rub posture classes during Phase 2, plus 1-week shadow-mode human observer ground-truthing per pilot site to calibrate thresholds.</li><li><strong>Assumptions &amp; Dependencies:</strong> Pilot hospitals will provide physical mounting access in designated non-sensitive zones, power outlets (UPS-backed), and HICC observer participation for shadow-mode benchmarking. Any aggregate outcome metrics (e.g., monthly unit sepsis rates) remain strictly aggregated at facility/unit level under department permissions.</li></ul><p>---</p>
+              </div>
+            </section>
+            
+            <section class="card">
+              <div class="sec-head">
+                <h2>8. Team, manpower &amp; expertise</h2>
+                <span class="wc-badge">194 / 500 words</span>
+              </div>
+              <div class="sec-body">
+                <p>Delivering a reliable clinical-grade IPC vigilance system requires multidisciplinary healthcare, AI, IoT, and public-health implementation expertise:</p><ul><li><strong>Principal Investigator / Health-Tech Architect (1 FTE, Phases 1–5):</strong> Leads system architecture, NHM/LaQshya alignment, privacy-by-design compliance, and hospital stakeholder coordination.</li><li><strong>Clinical &amp; IPC Domain Advisor — OBGYN / Microbiologist (0.5 FTE, Phases 1, 3–5):</strong> Advises on WHO 5 Moments, sterile OT protocols, alert fatigue prevention, and HICC CAPA workflows.</li><li><strong>Edge AI &amp; Computer Vision Engineer (1 FTE, Phases 2–4):</strong> Develops and quantizes lightweight pose/PPE/dispenser detection models for low-power edge NPUs with zero-retention pipelines.</li><li><strong>Full-Stack &amp; Offline-First Mobile Engineer (1 FTE, Phases 1–5):</strong> Builds the React/TypeScript supervisory portal, IndexedDB offline-sync nurse app, and FastAPI/PostgreSQL escalation backend.</li><li><strong>IoT &amp; Embedded Systems Engineer (0.5 FTE, Phases 2–4):</strong> Designs ruggedized autoclave thermal probes, ABHR dispenser sensors, and local MQTT gateways.</li><li><strong>Field Implementation &amp; QA Specialist — Assam-based (1 FTE, Phases 3–5):</strong> Manages on-site installation, nurse training (in Assamese/English/Hindi), shadow-mode ground-truthing, and pilot support across the 4 hospitals.</li></ul><p><strong>Indicative Manpower Allocation:</strong> ~3.5 FTE during Core Build (Phases 1–2) and ~4.5 FTE during Shadow &amp; 4-Site Live Pilot (Phases 3–5), ensuring dedicated on-ground clinical handholding in Assam.</p><p>---</p>
+              </div>
+            </section>
+            
+            <section class="card">
+              <div class="sec-head">
+                <h2>9. Testing, validation &amp; evidence</h2>
+                <span class="wc-badge">195 / 500 words</span>
+              </div>
+              <div class="sec-body">
+                <p><strong>Development Testing (Completed &amp; Ongoing):</strong></p><ul><li><strong>Automated Unit &amp; Logic Testing:</strong> Vitest suite verifying deterministic SLA escalation tiers (Tier 1–4), composite bay compliance scoring, N/A-adjusted checklist pass rates, and SHA-256 evidence hashing (4/4 test cases passing).</li><li><strong>Build &amp; Type Safety:</strong> Strict TypeScript (<code>tsc -b</code>) and Vite production bundling verified with zero errors.</li><li><strong>Offline &amp; Resilience Testing:</strong> Simulated hospital network drops verifying IndexedDB audit queuing and conflict-free re-sync.</li></ul><p><strong>Proposed Pilot Performance &amp; Quality Measures:</strong></p><ol><li><strong>Edge Detection Accuracy:</strong> ≥90% precision/recall for hand-rub/PPE/bay-occupancy events benchmarked against trained HICC human observers during shadow mode.</li><li><strong>Protocol Adherence Lift:</strong> ≥20% relative improvement in WHO Moment 2 hand hygiene and timely (&lt;20 min) post-delivery surface disinfection across pilot shifts.</li><li><strong>Escalation &amp; CAPA Velocity:</strong> Median alert acknowledgment &lt;15 minutes; ≥85% CAPA closure within SLA.</li><li><strong>Usability &amp; Alert Burden:</strong> Nurse mobile audit completion &lt;60 seconds; System Usability Scale (SUS) score ≥75; false-positive alert rate &lt;5%.</li></ol><p><strong>Evidence of Progress:</strong></p><p>The functional <strong>MatriSuraksha IPC</strong> web application is live and demonstrable, complete with pilot dashboards for GMCH, AMCH, Nagaon BPCH, and Jorhat DH, interactive fault simulation, mobile audit capture, and exportable audit logs (detailed in the Proof of Work PDF).</p><p>---</p>
+              </div>
+            </section>
+            
+            <section class="card">
+              <div class="sec-head">
+                <h2>10. Security, privacy, safety &amp; compliance</h2>
+                <span class="wc-badge">184 / 500 words</span>
+              </div>
+              <div class="sec-body">
+                <p>Labour rooms and maternity OTs are deeply sensitive clinical spaces; MatriSuraksha IPC enforces strict safeguards by design:</p><ul><li><strong>Patient &amp; Staff Privacy (Zero-Video Retention):</strong> Edge CV nodes process frames exclusively in volatile memory and immediately discard imagery. No facial recognition, identity tracking, or raw video recording is ever performed or stored centrally—ensuring full alignment with India&#x27;s <strong>Digital Personal Data Protection (DPDP) Act, 2023</strong> and patient dignity norms.</li><li><strong>Clinical Safety &amp; Non-Interference:</strong> The system <strong>supports—never replaces—authorized clinical and HICC oversight</strong>. Alerts are advisory; clinicians can log an immediate <em>Clinical Exception Override</em> during obstetric emergencies so alarms never impede life-saving care.</li><li><strong>Cybersecurity &amp; Access Control:</strong> TLS 1.3 encryption in transit, AES-256 encryption at rest (including offline mobile queues), role-based access control (RBAC) separating nurse, HICC, and NHM views, and NIC/MeghRaj cloud hosting compliance.</li><li><strong>Auditability &amp; Interoperability:</strong> Every observation, escalation, and human sign-off is timestamped and SHA-256 hash-chained for tamper-evident LaQshya/Kayakalp audits, with open REST/FHIR-aligned JSON and CSV export APIs.</li><li><strong>Electrical &amp; Medical Equipment Safety:</strong> Non-invasive, externally mounted IoT sensors (autoclave external thermal probes, dispenser optical triggers) avoid modifying certified medical devices.</li></ul><p>---</p>
+              </div>
+            </section>
+            
+            <section class="card">
+              <div class="sec-head">
+                <h2>11. Innovation &amp; differentiation</h2>
+                <span class="wc-badge">184 / 500 words</span>
+              </div>
+              <div class="sec-body">
+                <p><strong>Existing Alternatives &amp; Gaps:</strong></p><p>Current hospital IPC tools fall into two silos: (1) <em>manual checklist apps</em> that still rely on self-reporting and miss real-time lapses, or (2) <em>expensive Western hospital-grade RTLS/CCTV analytics</em> requiring high-bandwidth cloud streaming, proprietary hardware, and intrusive video storage unsuitable for Indian public labour rooms.</p><p><strong>Novelty &amp; Basis of Differentiation:</strong></p><ol><li><strong>Zero-Video Edge Intelligence + IoT Fusion:</strong> Combines anonymized on-edge pose/zone heuristics with low-cost autoclave and dispenser IoT telemetry—delivering objective, continuous vigilance at ~1/10th the cost of commercial RTLS, with zero patient video exposure.</li><li><strong>LaQshya &amp; WHO SCC Native Workflow:</strong> Purpose-built around Indian public-health maternity pause-points, 0.5% chlorine turnaround SLAs, and HICC governance rather than generic ICU templates.</li><li><strong>Offline-First &amp; Emergency-Aware Escalation:</strong> Engineered for District Hospital connectivity realities and high-acuity deliveries with one-tap clinical exception overrides.</li></ol><p><strong>IP &amp; Dependencies:</strong></p><ul><li><strong>Proprietary IP:</strong> MatriSuraksha IPC escalation rules engine, privacy-preserving edge-fusion pipeline, and LaQshya/WHO digital workflow schemas (owned by the innovating team, licensable royalty-free to Govt. of Assam for public facilities).</li><li><strong>Open-Source Stack:</strong> React, TypeScript, Tailwind CSS, FastAPI, PostgreSQL, MQTT, and open-weight pose-estimation backbones (MIT/Apache 2.0/BSD-licensed, zero vendor lock-in).</li></ul><p>---</p>
+              </div>
+            </section>
+            
+            <section class="card">
+              <div class="sec-head">
+                <h2>12. Resources, risks &amp; pilot validation</h2>
+                <span class="wc-badge">189 / 500 words</span>
+              </div>
+              <div class="sec-body">
+                <p><strong>Indicative Resource &amp; Cost Drivers:</strong></p><ul><li><strong>Hardware per Facility (4–6 Bays + 1–2 OTs):</strong> Edge AI compute nodes (₹18,000–25,000/unit), wide-angle privacy-masked sensors, autoclave/ABHR/BMW IoT kits, and ruggedized tablets (~₹2.2–2.8 Lakh per hospital).</li><li><strong>Software, Cloud &amp; Implementation (6 Months, 4 Sites):</strong> Engineering &amp; AI calibration, NIC/State Cloud hosting, field deployment, and nurse/HICC training (~₹12–15 Lakh). Total indicative 4-site pilot envelope: ~₹22–26 Lakh.</li></ul><p><strong>Key Risks &amp; Mitigations:</strong></p><ol><li><em>Staff Resistance / Surveillance Concern:</em> Mitigated via zero-video edge architecture, transparent HICC co-design, and framing alerts as supportive team nudges rather than punitive scoring.</li><li><em>Alert Fatigue During Emergencies:</em> Mitigated via context-aware turnaround timers, tiered escalation delays, and 1-tap clinical exception overrides.</li><li><em>Network/Power Dropouts:</em> Mitigated via UPS-backed edge gateways and IndexedDB offline-first mobile syncing.</li></ol><p><strong>Pilot Validation Plan:</strong></p><p>The solution will be pilot-validated across <strong>2 Medical Colleges and 2 District Hospitals</strong> identified by NHM Assam over a 10-week live window (preceded by 4 weeks of shadow calibration). Baseline vs. post-deployment metrics—hand-hygiene adherence, timely post-delivery disinfection, autoclave compliance, CAPA closure velocity, and HICC usability feedback—will be jointly reviewed with NHM Assam to establish a standardized blueprint for statewide rollout across all delivery points.</p>
+              </div>
+            </section>
+            
+</body>
+</html>
